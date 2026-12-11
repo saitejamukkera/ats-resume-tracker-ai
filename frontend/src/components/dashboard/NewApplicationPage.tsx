@@ -1,4 +1,5 @@
 "use client";
+import { PaperLoading } from "@/components/ui/PaperState";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import {
   Loader2,
   Sparkles,
   RotateCcw,
-  Settings,
+  AlertTriangle,
   Mail,
   Check,
   MapPin,
@@ -18,7 +19,6 @@ import {
   Hash,
   Briefcase,
   Copy,
-  ArrowRight,
   Maximize2,
 } from "lucide-react";
 import Drawer from "../ui/Drawer";
@@ -426,30 +426,12 @@ export default function NewApplicationPage() {
 
   if (loading && !generated) {
     return (
-      <div className="max-w-3xl mx-auto flex flex-col justify-center min-h-[60vh]">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center p-12 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-gray-800/60 shadow-xl ring-1 ring-gray-900/5 dark:ring-white/5"
-        >
-          <div className="relative mb-8">
-            <div className="w-16 h-16 rounded-full border-4 border-primary-100 dark:border-primary-900 border-t-primary-600 animate-spin"></div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Sparkles size={20} className="text-primary-600" />
-            </div>
-          </div>
-          <h2 className="text-xl font-bold tracking-tight mb-3">
-            <span className="bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-              {streamStage || "Analyzing Job Description..."}
-            </span>
-          </h2>
-          <p className="text-gray-400 dark:text-gray-500 text-sm font-medium animate-pulse text-center max-w-sm leading-relaxed">
-            {formData.position && formData.company
-              ? `Tailoring for ${formData.position} at ${formData.company}`
-              : "Extracting job details, rewriting your resume, and drafting a cover letter..."}
-          </p>
-        </motion.div>
-      </div>
+      <PaperLoading
+        title={streamStage || "Analyzing job description…"}
+        detail={formData.position && formData.company
+          ? `Tailoring for ${formData.position} at ${formData.company}`
+          : "We’re using the job description to tailor your resume and cover letter."}
+      />
     );
   }
 
@@ -460,95 +442,73 @@ export default function NewApplicationPage() {
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
-        className="max-w-3xl mx-auto"
+        className="new-application-screen"
       >
         <motion.div variants={fadeInUp}>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 text-gray-400 dark:text-gray-500 hover:text-primary-600 dark:hover:text-primary-400 mb-6 transition-colors text-sm font-medium"
+            className="new-application-back inline-flex items-center gap-2 transition-colors"
           >
             <ArrowLeft size={16} />
             Back to Dashboard
           </Link>
         </motion.div>
 
-        <motion.div variants={fadeInUp} className="mb-4">
-          <h1 className="text-3xl font-extrabold tracking-tight">
-            <span className="bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-              New Application
-            </span>
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5">
-            Paste the Job Description below. Gemini will automatically extract
-            job details and tailor your resume.
+        <motion.div variants={fadeInUp} className="new-application-header">
+          <h1 className="page-title">New Application</h1>
+          <p className="page-description">
+            Paste the job description below. TrackHire AI will extract job details and tailor your resume.
           </p>
         </motion.div>
 
-        {hasBaseResumes === false && (
-          <motion.div
-            variants={fadeInUp}
-            className="flex items-center gap-3 px-5 py-4 rounded-2xl mb-6 bg-amber-50/80 dark:bg-amber-900/10 border border-amber-200/60 dark:border-amber-800/60 backdrop-blur-sm"
-          >
-            <Sparkles size={20} className="text-amber-600 shrink-0" />
-            <p className="text-sm font-medium text-amber-800 dark:text-amber-400">
-              You haven&apos;t set up your base resumes yet. Please go to
-              Settings first.
-            </p>
-            <Link
-              href="/settings"
-              className="ml-auto shrink-0 text-sm font-semibold text-amber-800 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 bg-amber-100 dark:bg-amber-900/30 hover:bg-amber-200 dark:hover:bg-amber-900/50 px-4 py-2 rounded-full transition-colors"
-            >
-              <Settings size={14} className="inline mr-1" />
-              Settings
-            </Link>
-          </motion.div>
-        )}
-
         <motion.div
           variants={fadeInUp}
-          className="p-8 space-y-6 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm rounded-2xl border border-gray-200/60 dark:border-gray-800/60 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/5"
+          className="new-application-form border-t border-border"
         >
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-sm font-bold text-gray-900 dark:text-white">
+              <label htmlFor="job-description" className="field-label mb-0">
                 Job Description (JD)
               </label>
-              <span className="text-xs text-gray-400 dark:text-gray-500 px-2 py-0.5 rounded-full bg-gray-100 dark:bg-zinc-800">
-                Paste full text
-              </span>
             </div>
             <textarea
-              className="w-full h-72 px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zinc-900 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 resize-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
-              placeholder="Paste the complete job description here..."
+              id="job-description"
+              name="job-description"
+              autoComplete="off"
+              className="field resize-y"
+              placeholder="Paste full text"
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
             />
           </div>
 
-          <div className="flex items-center gap-3 px-4 py-3 bg-gray-50/80 dark:bg-zinc-800/50 rounded-xl border border-gray-200/60 dark:border-gray-700/60">
+          <div className="new-application-choice flex items-start gap-4">
             <input
               type="checkbox"
               id="useIconResume"
               checked={useIconResume}
               onChange={(e) => setUseIconResume(e.target.checked)}
-              className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
+              className="mt-0.5 h-6 w-6 rounded-[4px] border-border-strong text-primary-600 focus:ring-primary-500 cursor-pointer"
             />
             <label
               htmlFor="useIconResume"
-              className="text-sm cursor-pointer select-none text-gray-700 dark:text-gray-300"
+              className="cursor-pointer select-none text-base text-text-primary"
             >
-              Use{" "}
-              <span className="font-bold text-gray-900 dark:text-white">
-                Base Resume B (With Icons)
+              <span className="font-medium text-text-primary">
+                Use Base Resume B (With Icons)
               </span>
-              ?{" "}
-              <span className="text-gray-400 dark:text-gray-500">
-                (Default is A - No Icons)
-              </span>
+              <span className="block text-text-muted">Default is A — No Icons</span>
             </label>
           </div>
 
-          <div className="flex justify-end">
+          {hasBaseResumes === false && (
+            <div className="new-application-warning" role="status">
+              <AlertTriangle size={25} aria-hidden="true" />
+              <p>You haven&apos;t set up your base resumes yet.</p>
+              <Link href="/settings">Open Settings</Link>
+            </div>
+          )}
+          <div className="flex justify-start">
             <button
               onClick={handleGenerate}
               disabled={
@@ -557,23 +517,21 @@ export default function NewApplicationPage() {
                 !jobDescription.trim() ||
                 hasBaseResumes === false
               }
-              className="inline-flex items-center gap-2 px-8 py-3 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-full text-base font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:-translate-y-0.5 transition-all"
+              className="button-primary new-application-submit disabled:cursor-not-allowed disabled:opacity-50"
             >
               {checkingDuplicate ? (
                 <>
                   <Loader2 className="animate-spin" size={20} />
-                  Checking existing applications...
+                  Checking Existing Applications…
                 </>
               ) : loading ? (
                 <>
                   <Loader2 className="animate-spin" size={20} />
-                  Analyzing & Generating...
+                  Analyzing & Generating…
                 </>
               ) : (
                 <>
-                  <Sparkles size={20} />
                   Analyze & Generate
-                  <ArrowRight size={16} />
                 </>
               )}
             </button>

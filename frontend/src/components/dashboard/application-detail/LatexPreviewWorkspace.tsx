@@ -1,7 +1,8 @@
 "use client";
+import { EmptyDocument } from "@/components/ui/PaperState";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Copy, FileText, RotateCcw, Save, X } from "lucide-react";
+import { Check, Copy, RotateCcw, Save, X } from "lucide-react";
 import { api } from "../../../lib/api";
 import type { PdfSyncDiagnostic, PdfSyncMapEntry } from "../../../types/dtos";
 import ResizableSplitView from "../../ui/ResizableSplitView";
@@ -160,19 +161,7 @@ export function LatexPreviewWorkspace({
   );
 
   if (!hasGeneratedResume || !initialContent) {
-    return (
-      <div className="flex-1 bg-gray-50/80 dark:bg-zinc-800/50 rounded-2xl border border-gray-200/60 dark:border-gray-800/60 flex items-center justify-center">
-        <div className="text-center p-8">
-          <FileText size={48} className="mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-          <p className="text-gray-400 dark:text-gray-500 font-medium mb-2">
-            No Resume Generated
-          </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500 max-w-xs mx-auto">
-            Generate a resume from the New Application page.
-          </p>
-        </div>
-      </div>
-    );
+    return <EmptyDocument />;
   }
 
   const leftPane = (

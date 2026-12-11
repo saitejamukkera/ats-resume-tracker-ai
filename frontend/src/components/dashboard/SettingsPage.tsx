@@ -2,20 +2,20 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import {
-  Save,
-  Loader2,
-  User,
-  GraduationCap,
-  FileText,
-  Sparkles,
-  Info,
-  X,
-} from "lucide-react";
+import { Loader2, Maximize2, X } from "lucide-react";
 import { api } from "../../lib/api";
 import type { UserProfile } from "../../types/dtos";
 import { useToast } from "../../context/ToastContext";
 import ApiKeySettings from "./ApiKeySettings";
+
+type SettingsSection = "personal" | "education" | "ai-provider" | "resume-templates";
+
+const SETTINGS_SECTIONS: Array<{ id: SettingsSection; label: string }> = [
+  { id: "personal", label: "Personal Information" },
+  { id: "education", label: "Education" },
+  { id: "ai-provider", label: "AI Provider & API Key" },
+  { id: "resume-templates", label: "Base Resume Templates" },
+];
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -31,25 +31,25 @@ const staggerContainer = {
 };
 
 const SUGGESTED_SKILLS = [
-  "Java", "Python", "JavaScript", "TypeScript", "Go", "Rust", "C++", "C#", "Ruby", "PHP", 
-  "Scala", "Kotlin", "Swift", "SQL", "R", "Dart", "Elixir", "Haskell", "Perl", "Lua", 
-  "Groovy", "Objective-C", "Spring Boot", "Spring", "Spring Security", "Spring MVC", 
-  "Spring Data", "Hibernate", "Maven", "Gradle", "JPA", "JDBC", "JUnit", "Mockito", 
-  "Testcontainers", "Lombok", "Flyway", "Node.js", "Express.js", "Next.js", "NestJS", 
-  "Deno", "Bun", "React", "Angular", "Vue.js", "Svelte", "Redux", "Redux Toolkit", 
-  "TailwindCSS", "Bootstrap", "HTML5", "CSS3", "Sass", "Webpack", "Vite", "Django", 
-  "Flask", "FastAPI", "Pandas", "NumPy", "PyTorch", "TensorFlow", "scikit-learn", 
-  "Celery", "SQLAlchemy", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", 
-  "DynamoDB", "Cassandra", "Oracle", "SQLite", "Neo4j", "CouchDB", "MariaDB", "AWS", 
-  "GCP", "Azure", "EC2", "S3", "RDS", "Lambda", "CloudWatch", "API Gateway", "SQS", 
-  "SNS", "CloudFront", "ECS", "EKS", "Fargate", "Docker", "Kubernetes", "Terraform", 
-  "Ansible", "Helm", "Vagrant", "Nginx", "Caddy", "Apache", "GitHub Actions", "Jenkins", 
-  "CircleCI", "Travis CI", "Bamboo", "GitLab CI", "Azure DevOps", "Argo CD", "SonarQube", 
-  "Kafka", "RabbitMQ", "Amazon SQS", "ActiveMQ", "NATS", "Pulsar", "Splunk", "Grafana", 
-  "DataDog", "Prometheus", "OpenTelemetry", "New Relic", "AppDynamics", "ELK Stack", 
-  "Kibana", "Logstash", "Jaeger", "Log4j", "REST", "GraphQL", "gRPC", "Microservices", 
-  "OAuth2", "OAuth", "JWT", "Swagger", "OpenAPI", "Resilience4j", "WireMock", "Git", 
-  "GitHub", "GitLab", "Bitbucket", "OpenAI", "Gemini", "Claude", "LangChain", 
+  "Java", "Python", "JavaScript", "TypeScript", "Go", "Rust", "C++", "C#", "Ruby", "PHP",
+  "Scala", "Kotlin", "Swift", "SQL", "R", "Dart", "Elixir", "Haskell", "Perl", "Lua",
+  "Groovy", "Objective-C", "Spring Boot", "Spring", "Spring Security", "Spring MVC",
+  "Spring Data", "Hibernate", "Maven", "Gradle", "JPA", "JDBC", "JUnit", "Mockito",
+  "Testcontainers", "Lombok", "Flyway", "Node.js", "Express.js", "Next.js", "NestJS",
+  "Deno", "Bun", "React", "Angular", "Vue.js", "Svelte", "Redux", "Redux Toolkit",
+  "TailwindCSS", "Bootstrap", "HTML5", "CSS3", "Sass", "Webpack", "Vite", "Django",
+  "Flask", "FastAPI", "Pandas", "NumPy", "PyTorch", "TensorFlow", "scikit-learn",
+  "Celery", "SQLAlchemy", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch",
+  "DynamoDB", "Cassandra", "Oracle", "SQLite", "Neo4j", "CouchDB", "MariaDB", "AWS",
+  "GCP", "Azure", "EC2", "S3", "RDS", "Lambda", "CloudWatch", "API Gateway", "SQS",
+  "SNS", "CloudFront", "ECS", "EKS", "Fargate", "Docker", "Kubernetes", "Terraform",
+  "Ansible", "Helm", "Vagrant", "Nginx", "Caddy", "Apache", "GitHub Actions", "Jenkins",
+  "CircleCI", "Travis CI", "Bamboo", "GitLab CI", "Azure DevOps", "Argo CD", "SonarQube",
+  "Kafka", "RabbitMQ", "Amazon SQS", "ActiveMQ", "NATS", "Pulsar", "Splunk", "Grafana",
+  "DataDog", "Prometheus", "OpenTelemetry", "New Relic", "AppDynamics", "ELK Stack",
+  "Kibana", "Logstash", "Jaeger", "Log4j", "REST", "GraphQL", "gRPC", "Microservices",
+  "OAuth2", "OAuth", "JWT", "Swagger", "OpenAPI", "Resilience4j", "WireMock", "Git",
+  "GitHub", "GitLab", "Bitbucket", "OpenAI", "Gemini", "Claude", "LangChain",
   "Hugging Face", "React Native", "Flutter", "Vercel", "Heroku", "Netlify"
 ];
 
@@ -71,22 +71,21 @@ export default function SettingsPage() {
   const [resumeAContent, setResumeAContent] = useState("");
   const [resumeBContent, setResumeBContent] = useState("");
   const [activeResumeTab, setActiveResumeTab] = useState<"A" | "B">("A");
-
-  const [saving, setSaving] = useState(false);
+  const [activeSection, setActiveSection] = useState<SettingsSection>("personal");
 
   const [tags, setTags] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const load = async () => {
       try {
         const data = await api.profile.get();
         if (data) {
-          setProfile(data);
-          if (data.skills) {
-            setTags(data.skills.split(",").map((s) => s.trim()).filter(Boolean));
-          }
+          setProfile(current => ({ ...current, ...data }));
+          setTags(data.skills?.split(",").map(s => s.trim()).filter(Boolean) ?? []);
         }
       } catch {
         /* not set yet */
@@ -135,9 +134,9 @@ export default function SettingsPage() {
 
       await Promise.all(savePromises);
 
-      toast.success("All configurations saved successfully!");
+      toast.success("Settings saved.");
     } catch {
-      toast.error("Failed to save. Is the backend running?");
+      toast.error("Couldn’t save settings. Check your connection and try again.");
     } finally {
       setSaving(false);
     }
@@ -147,143 +146,138 @@ export default function SettingsPage() {
     setProfile((prev) => ({ ...prev, [field]: value }));
   };
 
+  const activeResumeContent = activeResumeTab === "A" ? resumeAContent : resumeBContent;
+  const resumeLineCount = Math.max(6, activeResumeContent.split("\n").length);
+
   return (
     <motion.div
       initial="hidden"
       animate="visible"
       variants={staggerContainer}
-      className="max-w-4xl mx-auto space-y-6"
+      className="settings-screen"
     >
-      <motion.div variants={fadeInUp}>
-        <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-            Settings
-          </span>
-        </h1>
-        <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
-          Configure your profile and resume templates
+      <motion.div variants={fadeInUp} className="settings-header">
+        <h1 className="page-title">Settings</h1>
+        <p className="page-description">
+          Manage your profile, API keys, and resume templates.
         </p>
       </motion.div>
 
-      <motion.div
-        variants={fadeInUp}
-        className="p-8 rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border border-gray-200/60 dark:border-gray-800/60 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/5"
-      >
-        <div className="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200/60 dark:border-gray-800/60">
-          <div className="w-11 h-11 rounded-xl bg-linear-to-br from-primary-100 to-primary-50 dark:from-primary-900/20 dark:to-primary-800/20 flex items-center justify-center">
-            <User
-              size={22}
-              className="text-primary-600 dark:text-primary-400"
-            />
-          </div>
-          <div>
-            <h2 className="text-base font-bold text-gray-900 dark:text-white tracking-tight">
-              Personal Information
-            </h2>
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-0.5">
-              Used for generating cover letters with your details
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {[
-              {
-                label: "Full Name",
-                field: "fullName" as const,
-                placeholder: "John Doe",
-                type: "text",
-              },
-              {
-                label: "Address",
-                field: "address" as const,
-                placeholder: "Mountain View, CA",
-                type: "text",
-              },
-              {
-                label: "Phone",
-                field: "phone" as const,
-                placeholder: "(xxx) xxx-xxxx",
-                type: "text",
-              },
-              {
-                label: "Email",
-                field: "email" as const,
-                placeholder: "john.doe@example.com",
-                type: "email",
-              },
-              {
-                label: "LinkedIn URL",
-                field: "linkedinUrl" as const,
-                placeholder: "https://linkedin.com/in/...",
-                type: "url",
-              },
-              {
-                label: "Portfolio URL",
-                field: "portfolioUrl" as const,
-                placeholder: "https://yourportfolio.com",
-                type: "url",
-                optional: true,
-              },
-              {
-                label: "GitHub URL",
-                field: "githubUrl" as const,
-                placeholder: "https://github.com/...",
-                type: "url",
-                optional: true,
-              },
-            ].map((item) => (
-              <div key={item.field} className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                  {item.label}{" "}
-                  {item.optional && (
-                    <span className="text-gray-300 dark:text-gray-600 font-normal">
-                      (Optional)
-                    </span>
-                  )}
-                </label>
-                <input
-                  type={item.type}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200/60 dark:border-gray-700/60 bg-white dark:bg-zinc-800 text-[13px] text-gray-900 dark:text-white placeholder:text-gray-400 transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                  placeholder={item.placeholder}
-                  value={profile[item.field] || ""}
-                  onChange={(e) => updateProfile(item.field, e.target.value)}
-                />
-              </div>
+      <div className="settings-layout">
+        <nav aria-label="Settings sections" className="settings-nav">
+          <ul>
+            {SETTINGS_SECTIONS.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  id={`settings-tab-${id}`}
+                  href={`#settings-panel-${id}`}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  className={activeSection === id ? "active" : ""}
+                  onClick={() => setActiveSection(id)}
+                >
+                  {label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
+        </nav>
 
-          <div className="pt-4 border-t border-gray-200/60 dark:border-gray-800/60">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-linear-to-br from-primary-100 to-primary-50 dark:from-primary-900/20 dark:to-primary-800/20 flex items-center justify-center">
-                <GraduationCap
-                  size={18}
-                  className="text-primary-600 dark:text-primary-400"
-                />
+        <div className="settings-content">
+          <motion.section
+            variants={fadeInUp}
+            id="settings-panel-personal"
+            tabIndex={-1}
+            aria-labelledby="settings-tab-personal"
+            className="settings-section"
+          >
+              <div className="settings-section-heading">
+                <h2>Personal Information</h2>
               </div>
+
+              <div className="settings-profile-grid">
+                {[
+                  {
+                    label: "Full Name",
+                    field: "fullName" as const,
+                    placeholder: "John Doe",
+                    type: "text",
+                  },
+                  {
+                    label: "Email",
+                    field: "email" as const,
+                    placeholder: "john.doe@example.com",
+                    type: "email",
+                  },
+                  {
+                    label: "Phone",
+                    field: "phone" as const,
+                    placeholder: "(xxx) xxx-xxxx",
+                    type: "text",
+                  },
+                  {
+                    label: "LinkedIn Profile",
+                    field: "linkedinUrl" as const,
+                    placeholder: "https://linkedin.com/in/...",
+                    type: "url",
+                  },
+                  {
+                    label: "GitHub Profile",
+                    field: "githubUrl" as const,
+                    placeholder: "https://github.com/...",
+                    type: "url",
+                  },
+                  {
+                    label: "Address",
+                    field: "address" as const,
+                    placeholder: "City, State",
+                    type: "text",
+                  },
+                  {
+                    label: "Portfolio URL",
+                    field: "portfolioUrl" as const,
+                    placeholder: "https://yourportfolio.com",
+                    type: "url",
+                  },
+                ].map((item) => (
+                  <div key={item.field}>
+                    <label htmlFor={`profile-${item.field}`} className="field-label">
+                      {item.label}
+                    </label>
+                    <input
+                      id={`profile-${item.field}`}
+                      name={item.field}
+                      autoComplete={item.field === "fullName" ? "name" : item.field === "phone" ? "tel" : item.field === "email" ? "email" : item.field === "address" ? "street-address" : "url"}
+                      type={item.type}
+                      className="field"
+                      placeholder={item.placeholder}
+                      value={profile[item.field] || ""}
+                      onChange={(e) => updateProfile(item.field, e.target.value)}
+                    />
+                  </div>
+                ))}
+              </div>
+          </motion.section>
+
+          <motion.section
+            variants={fadeInUp}
+            id="settings-panel-education"
+            tabIndex={-1}
+            aria-labelledby="settings-tab-education"
+            className="settings-education"
+          >
+            <h2>Education</h2>
+
+            <div className="settings-education-grid">
               <div>
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white">
-                  Master&apos;s Education{" "}
-                  <span className="text-gray-400 dark:text-gray-500 font-normal">
-                    (Optional)
-                  </span>
-                </h3>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
-                  Relevant subjects will be used to strengthen your cover
-                  letters
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                <label htmlFor="masters-degree" className="field-label">
                   Degree
                 </label>
                 <input
+                  id="masters-degree"
+                  name="masters-degree"
+                  autoComplete="off"
                   type="text"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200/60 dark:border-gray-700/60 bg-white dark:bg-zinc-800 text-[13px] text-gray-900 dark:text-white placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                  className="field"
                   placeholder="Master of Science in Computer Science"
                   value={profile.mastersDegree}
                   onChange={(e) =>
@@ -291,13 +285,17 @@ export default function SettingsPage() {
                   }
                 />
               </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+              <div>
+                <label htmlFor="masters-gpa" className="field-label">
                   GPA
                 </label>
                 <input
+                  id="masters-gpa"
+                  name="masters-gpa"
+                  inputMode="decimal"
+                  autoComplete="off"
                   type="text"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200/60 dark:border-gray-700/60 bg-white dark:bg-zinc-800 text-[13px] text-gray-900 dark:text-white placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                  className="field"
                   placeholder="4.0"
                   value={profile.mastersGpa}
                   onChange={(e) => updateProfile("mastersGpa", e.target.value)}
@@ -305,28 +303,28 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                Subjects Taken
+            <div>
+              <label htmlFor="masters-subjects" className="field-label">
+                Key Subjects (comma separated)
               </label>
               <textarea
-                className="w-full h-28 px-4 py-3 rounded-xl border border-gray-200/60 dark:border-gray-700/60 bg-white dark:bg-zinc-800 text-[13px] text-gray-900 dark:text-white placeholder:text-gray-400 resize-none focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
-                placeholder="e.g., Advanced Algorithms, Machine Learning, Cloud Computing, Distributed Systems, Database Management, Software Architecture..."
+                id="masters-subjects"
+                name="masters-subjects"
+                autoComplete="off"
+                className="field"
+                placeholder="For example: Advanced Algorithms, Machine Learning, Cloud Computing…"
                 value={profile.masterSubjects}
                 onChange={(e) =>
                   updateProfile("masterSubjects", e.target.value)
                 }
               />
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                Comma-separated. AI picks the most relevant subjects per job.
-              </p>
             </div>
 
             <div className="space-y-2 pt-4 border-t border-gray-200/60 dark:border-gray-800/60">
               <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                My Skills (Claims of Knowledge)
+                My Skills
               </label>
-              
+
               {/* Selected Tags Display */}
               <div className="flex flex-wrap gap-1.5 mb-2">
                 {tags.map((tag) => (
@@ -337,6 +335,7 @@ export default function SettingsPage() {
                     {tag}
                     <button
                       type="button"
+                      aria-label={`Remove ${tag}`}
                       onClick={() => setTags(tags.filter((t) => t !== tag))}
                       className="hover:bg-primary-100 dark:hover:bg-primary-900/50 rounded-full p-0.5 transition-colors"
                     >
@@ -345,7 +344,7 @@ export default function SettingsPage() {
                   </span>
                 ))}
                 {tags.length === 0 && (
-                  <p className="text-xs text-gray-400 dark:text-gray-500 italic">No skills added yet. Add skills you know below.</p>
+                  <p className="text-sm text-text-secondary">Add your first skill below.</p>
                 )}
               </div>
 
@@ -384,7 +383,7 @@ export default function SettingsPage() {
                   <>
                     {/* Backdrop to close dropdown on click outside */}
                     <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
-                    
+
                     <div className="absolute left-0 right-0 mt-1 max-h-56 overflow-y-auto z-20 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg shadow-gray-200/20 dark:shadow-black/30 py-1.5 scrollbar-thin">
                       {SUGGESTED_SKILLS.filter(
                         (s) =>
@@ -408,7 +407,7 @@ export default function SettingsPage() {
                             {suggestion}
                           </button>
                         ))}
-                      
+
                       {SUGGESTED_SKILLS.filter((s) => s.toLowerCase() === skillInput.toLowerCase()).length === 0 && (
                         <button
                           type="button"
@@ -428,117 +427,98 @@ export default function SettingsPage() {
                   </>
                 )}
               </div>
-              
+
               <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">
                 These skills act as an authorized whitelist. Missing skills required by a Job Description will only be woven into your experience section if listed here or present in your base resume.
               </p>
             </div>
-          </div>
-        </div>
-      </motion.div>
+          </motion.section>
 
-      <ApiKeySettings />
-
-      <motion.div
-        variants={fadeInUp}
-        className="rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border border-gray-200/60 dark:border-gray-800/60 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/5 overflow-hidden"
-      >
-        <div className="flex p-1.5 mx-6 mt-6 bg-gray-100/80 dark:bg-zinc-800/80 rounded-full">
-          <button
-            onClick={() => setActiveResumeTab("A")}
-            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
-              activeResumeTab === "A"
-                ? "bg-white dark:bg-zinc-900 text-gray-900 dark:text-white shadow-sm"
-                : "text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200"
-            }`}
+          <section
+            id="settings-panel-ai-provider"
+            tabIndex={-1}
+            aria-labelledby="settings-tab-ai-provider"
           >
-            <FileText size={16} />
-            Resume A (No Icons)
-            {resumeAContent.trim() && (
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            )}
-          </button>
-          <button
-            onClick={() => setActiveResumeTab("B")}
-            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
-              activeResumeTab === "B"
-                ? "bg-white dark:bg-zinc-900 text-gray-900 dark:text-white shadow-sm"
-                : "text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200"
-            }`}
+            <ApiKeySettings />
+          </section>
+
+          <motion.section
+            variants={fadeInUp}
+            id="settings-panel-resume-templates"
+            tabIndex={-1}
+            aria-labelledby="settings-tab-resume-templates"
+            className="settings-resume-section"
           >
-            <Sparkles size={16} />
-            Resume B (Icons)
-            <span className="text-[10px] font-normal text-gray-400 dark:text-gray-500">
-              Optional
-            </span>
-            {resumeBContent.trim() && (
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            )}
-          </button>
-        </div>
+              <h2>Base Resume Templates</h2>
+              <div className="settings-resume-tabs">
+                <button
+                  type="button"
+                  onClick={() => setActiveResumeTab("A")}
+                  className={`${
+                    activeResumeTab === "A"
+                      ? "border-primary-600 text-primary-600"
+                      : "border-transparent text-text-muted hover:text-text-primary"
+                  }`}
+                >
+                  Resume A (No Icons)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveResumeTab("B")}
+                  className={`${
+                    activeResumeTab === "B"
+                      ? "border-primary-600 text-primary-600"
+                      : "border-transparent text-text-muted hover:text-text-primary"
+                  }`}
+                >
+                  Resume B (Icons) — Optional
+                </button>
+              </div>
 
-        <div className="p-6 relative">
-          <div className="absolute top-8 right-8 z-10">
-            <span className="text-xs font-mono font-semibold text-gray-400 dark:text-gray-500 bg-gray-100/80 dark:bg-zinc-800/80 border border-gray-200/60 dark:border-gray-700/60 px-3 py-1 rounded-full">
-              LaTeX Mode
-            </span>
-          </div>
-
-          {activeResumeTab === "A" && (
-            <div>
+              <div className="settings-resume-editor">
+                <div aria-hidden="true">
+                  {Array.from({ length: resumeLineCount }, (_, index) => <span key={index}>{index + 1}</span>)}
+                </div>
+                <Maximize2 size={15} aria-hidden="true" />
+                {activeResumeTab === "A" ? (
               <textarea
-                className="w-full h-80 px-5 py-4 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 bg-gray-50/80 dark:bg-zinc-800/50 font-mono text-sm text-gray-900 dark:text-white placeholder:text-gray-400 resize-none leading-relaxed focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                aria-label="Resume A LaTeX template"
                 placeholder={
                   "\\documentclass[a4paper,10pt]{article}\n\\usepackage[left=1in, right=1in, top=1in, bottom=1in]{geometry}\n\\title{My Resume}\n\\begin{document}\n\\maketitle\n\\section{Experience}\n...\n\\end{document}"
                 }
                 value={resumeAContent}
                 onChange={(e) => setResumeAContent(e.target.value)}
               />
-            </div>
-          )}
-
-          {activeResumeTab === "B" && (
-            <div>
+          ) : (
               <textarea
-                className="w-full h-80 px-5 py-4 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 bg-gray-50/80 dark:bg-zinc-800/50 font-mono text-sm text-gray-900 dark:text-white placeholder:text-gray-400 resize-none leading-relaxed focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                aria-label="Resume B LaTeX template"
                 placeholder={
                   "\\documentclass[a4paper,10pt]{article}\n\\usepackage{fontawesome5}\n\\usepackage[left=1in, right=1in, top=1in, bottom=1in]{geometry}\n\\title{My Resume}\n\\begin{document}\n\\maketitle\n\\section{Experience}\n...\n\\end{document}"
                 }
                 value={resumeBContent}
                 onChange={(e) => setResumeBContent(e.target.value)}
               />
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
-                Optional — used only when you check &quot;Use Base Resume B
-                (With Icons)&quot; during generation.
-              </p>
-            </div>
-          )}
-        </div>
-      </motion.div>
+                )}
+              </div>
+          </motion.section>
 
-      <motion.div
-        variants={fadeInUp}
-        className="flex items-center justify-between px-2"
-      >
-        <div className="flex items-center gap-2 text-gray-400 dark:text-gray-500">
-          <Info size={14} />
-          <span className="text-xs">
-            Changes to profile or templates affect all future applications.
-          </span>
+          <motion.div
+            variants={fadeInUp}
+            className="settings-save-bar"
+          >
+            <button
+              onClick={handleSaveAll}
+              disabled={saving || !resumeAContent.trim()}
+              className="button-primary disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : null}
+              {saving ? "Saving Settings…" : "Save All Configurations"}
+            </button>
+          </motion.div>
         </div>
-        <button
-          onClick={handleSaveAll}
-          disabled={saving || !resumeAContent.trim()}
-          className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-full text-sm font-semibold transition-all shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:-translate-y-0.5"
-        >
-          {saving ? (
-            <Loader2 size={16} className="animate-spin" />
-          ) : (
-            <Save size={16} />
-          )}
-          {saving ? "Saving..." : "Save All Configurations"}
-        </button>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

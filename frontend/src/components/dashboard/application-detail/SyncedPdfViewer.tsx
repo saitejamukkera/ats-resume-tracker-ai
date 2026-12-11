@@ -1,7 +1,8 @@
 "use client";
+import { EmptyState, PaperLoading } from "@/components/ui/PaperState";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, FileText, Loader2, Minus, Plus } from "lucide-react";
+import { AlertTriangle, FileText, Minus, Plus } from "lucide-react";
 import type { PdfSyncMapEntry } from "../../../types/dtos";
 
 interface SyncedPdfViewerProps {
@@ -247,14 +248,7 @@ export function SyncedPdfViewer({
       })[0] || null;
   };
 
-  if (loading) {
-    return (
-      <div className="h-full flex flex-col items-center justify-center gap-3">
-        <Loader2 size={28} className="animate-spin text-primary-600" />
-        <p className="text-sm text-gray-500 dark:text-gray-400">Compiling synced PDF...</p>
-      </div>
-    );
-  }
+  if (loading) return <PaperLoading title="Preparing PDF preview…" compact />;
 
   if (error) {
     return (
@@ -267,22 +261,8 @@ export function SyncedPdfViewer({
 
   if (!pdfBase64 || pages.length === 0) {
     return (
-      <div className="h-full flex flex-col overflow-hidden bg-gray-50 dark:bg-zinc-950">
-        <div className="h-10 shrink-0 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-zinc-900 px-3 flex items-center justify-between">
-          <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
-            Synced PDF preview
-          </div>
-          <div className="flex items-center gap-1 text-xs text-gray-500">
-            <span>{Math.round(zoom * 100)}%</span>
-          </div>
-        </div>
-        <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <FileText size={30} className="text-gray-300 dark:text-gray-600" />
-          <p className="max-w-sm text-sm text-gray-500 dark:text-gray-400">
-            Preview is not ready yet. Refresh after the resume is saved.
-          </p>
-        </div>
-      </div>
+      <EmptyState icon={FileText} title="No preview yet"
+        detail="Save your resume, then refresh the preview to see your PDF." />
     );
   }
 

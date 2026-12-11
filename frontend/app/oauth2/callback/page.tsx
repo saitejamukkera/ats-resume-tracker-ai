@@ -1,4 +1,5 @@
 "use client";
+import { PaperLoading } from "@/components/ui/PaperState";
 
 import { useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -28,27 +29,15 @@ function OAuthCallbackContent() {
     }
   }, [router, refreshUser, searchParams]);
 
-  return (
-    <div className="text-center">
-      <div className="w-8 h-8 border-2 border-primary-500/30 border-t-primary-500 rounded-full animate-spin mx-auto mb-4" />
-      <p className="text-[13px] text-gray-500">Completing sign in...</p>
-    </div>
-  );
+  return <PaperLoading title="Completing sign-in…" />;
 }
 
 export default function OAuthCallbackPage() {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <Suspense
-        fallback={
-          <div className="text-center">
-            <div className="w-8 h-8 border-2 border-primary-500/30 border-t-primary-500 rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-[13px] text-gray-500">Loading...</p>
-          </div>
-        }
-      >
+    <main className="auth-page grid min-h-screen place-items-center bg-background">
+      <Suspense fallback={<PaperLoading title="Completing sign-in…" />}>
         <OAuthCallbackContent />
       </Suspense>
-    </div>
+    </main>
   );
 }
