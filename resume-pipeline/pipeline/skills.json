@@ -1,0 +1,2172 @@
+{
+  "graph": [
+    [
+      "frontend",
+      [
+        "frontend",
+        "front-end",
+        "front end",
+        "ui development",
+        "ui engineering"
+      ],
+      [],
+      "domain"
+    ],
+    [
+      "backend",
+      [
+        "backend",
+        "back-end",
+        "back end",
+        "server-side"
+      ],
+      [],
+      "domain"
+    ],
+    [
+      "fullstack",
+      [
+        "fullstack",
+        "full-stack",
+        "full stack"
+      ],
+      [
+        "frontend",
+        "backend"
+      ],
+      "domain"
+    ],
+    [
+      "javascript",
+      [
+        "javascript",
+        "js",
+        "ecmascript"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "typescript",
+      [
+        "typescript",
+        "ts"
+      ],
+      [
+        "javascript"
+      ],
+      "language"
+    ],
+    [
+      "java",
+      [
+        "java"
+      ],
+      [
+        "jvm"
+      ],
+      "language"
+    ],
+    [
+      "jvm",
+      [
+        "jvm",
+        "java virtual machine"
+      ],
+      [],
+      "platform"
+    ],
+    [
+      "python",
+      [
+        "python",
+        "py"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "c#",
+      [
+        "c#",
+        "csharp",
+        "c sharp"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "c++",
+      [
+        "c++",
+        "cpp"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "go",
+      [
+        "go",
+        "golang"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "ruby",
+      [
+        "ruby"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "php",
+      [
+        "php"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "scala",
+      [
+        "scala"
+      ],
+      [
+        "jvm"
+      ],
+      "language"
+    ],
+    [
+      "kotlin",
+      [
+        "kotlin"
+      ],
+      [
+        "jvm"
+      ],
+      "language"
+    ],
+    [
+      "swift",
+      [
+        "swift"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "dart",
+      [
+        "dart"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "rust",
+      [
+        "rust"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "css",
+      [
+        "css",
+        "css3"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "html",
+      [
+        "html",
+        "html5"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "sql",
+      [
+        "sql",
+        "structured query language"
+      ],
+      [],
+      "language"
+    ],
+    [
+      "database",
+      [
+        "database",
+        "databases",
+        "rdbms"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "nosql",
+      [
+        "nosql",
+        "no-sql",
+        "non-relational"
+      ],
+      [
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "caching",
+      [
+        "caching",
+        "cache"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "search",
+      [
+        "search",
+        "full-text search"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "cloud",
+      [
+        "cloud",
+        "cloud computing"
+      ],
+      [],
+      "cloud"
+    ],
+    [
+      "serverless",
+      [
+        "serverless"
+      ],
+      [
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "containers",
+      [
+        "containers",
+        "containerization",
+        "containerize"
+      ],
+      [],
+      "devops"
+    ],
+    [
+      "container orchestration",
+      [
+        "container orchestration",
+        "orchestration"
+      ],
+      [
+        "containers"
+      ],
+      "devops"
+    ],
+    [
+      "devops",
+      [
+        "devops",
+        "dev ops"
+      ],
+      [],
+      "devops"
+    ],
+    [
+      "ci/cd",
+      [
+        "ci/cd",
+        "ci cd",
+        "cicd",
+        "continuous integration",
+        "continuous deployment",
+        "continuous delivery"
+      ],
+      [
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "infrastructure as code",
+      [
+        "infrastructure as code",
+        "iac"
+      ],
+      [
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "configuration management",
+      [
+        "configuration management"
+      ],
+      [
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "monitoring",
+      [
+        "monitoring"
+      ],
+      [
+        "observability"
+      ],
+      "observability"
+    ],
+    [
+      "observability",
+      [
+        "observability"
+      ],
+      [],
+      "observability"
+    ],
+    [
+      "logging",
+      [
+        "logging",
+        "log aggregation"
+      ],
+      [
+        "observability"
+      ],
+      "observability"
+    ],
+    [
+      "messaging",
+      [
+        "messaging",
+        "message queue",
+        "message broker",
+        "message queues"
+      ],
+      [],
+      "messaging"
+    ],
+    [
+      "event streaming",
+      [
+        "event streaming",
+        "event-driven",
+        "streaming"
+      ],
+      [
+        "messaging"
+      ],
+      "messaging"
+    ],
+    [
+      "big data",
+      [
+        "big data"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "data engineering",
+      [
+        "data engineering"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "data warehouse",
+      [
+        "data warehouse",
+        "data warehousing"
+      ],
+      [
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "data analysis",
+      [
+        "data analysis",
+        "data analytics"
+      ],
+      [],
+      "data"
+    ],
+    [
+      "machine learning",
+      [
+        "machine learning",
+        "ml"
+      ],
+      [],
+      "ml"
+    ],
+    [
+      "deep learning",
+      [
+        "deep learning"
+      ],
+      [
+        "machine learning"
+      ],
+      "ml"
+    ],
+    [
+      "llm",
+      [
+        "llm",
+        "large language model",
+        "large language models",
+        "generative ai",
+        "genai"
+      ],
+      [
+        "machine learning"
+      ],
+      "ml"
+    ],
+    [
+      "nlp",
+      [
+        "nlp",
+        "natural language processing"
+      ],
+      [
+        "machine learning"
+      ],
+      "ml"
+    ],
+    [
+      "ai",
+      [
+        "ai",
+        "artificial intelligence"
+      ],
+      [],
+      "ml"
+    ],
+    [
+      "api",
+      [
+        "api",
+        "apis",
+        "web services"
+      ],
+      [],
+      "api"
+    ],
+    [
+      "microservices",
+      [
+        "microservices",
+        "micro-services",
+        "microservice"
+      ],
+      [
+        "backend",
+        "distributed systems"
+      ],
+      "architecture"
+    ],
+    [
+      "distributed systems",
+      [
+        "distributed systems"
+      ],
+      [],
+      "architecture"
+    ],
+    [
+      "architecture",
+      [
+        "architecture",
+        "software architecture",
+        "system design"
+      ],
+      [],
+      "architecture"
+    ],
+    [
+      "authentication",
+      [
+        "authentication",
+        "authn",
+        "identity"
+      ],
+      [
+        "security"
+      ],
+      "security"
+    ],
+    [
+      "security",
+      [
+        "security",
+        "application security",
+        "appsec"
+      ],
+      [],
+      "security"
+    ],
+    [
+      "mobile",
+      [
+        "mobile",
+        "mobile development"
+      ],
+      [],
+      "mobile"
+    ],
+    [
+      "testing",
+      [
+        "testing",
+        "qa",
+        "quality assurance"
+      ],
+      [],
+      "testing"
+    ],
+    [
+      "e2e testing",
+      [
+        "e2e testing",
+        "end-to-end testing",
+        "end to end testing"
+      ],
+      [
+        "testing"
+      ],
+      "testing"
+    ],
+    [
+      "orm",
+      [
+        "orm",
+        "object relational mapping"
+      ],
+      [],
+      "backend"
+    ],
+    [
+      "methodology",
+      [
+        "methodology"
+      ],
+      [],
+      "methodology"
+    ],
+    [
+      "agile",
+      [
+        "agile"
+      ],
+      [
+        "methodology"
+      ],
+      "methodology"
+    ],
+    [
+      "graph database",
+      [
+        "graph database"
+      ],
+      [
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "react",
+      [
+        "react",
+        "react.js",
+        "reactjs"
+      ],
+      [
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "vue",
+      [
+        "vue",
+        "vue.js",
+        "vuejs"
+      ],
+      [
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "angular",
+      [
+        "angular",
+        "angularjs",
+        "angular.js"
+      ],
+      [
+        "typescript",
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "next.js",
+      [
+        "next.js",
+        "nextjs",
+        "next"
+      ],
+      [
+        "react",
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "svelte",
+      [
+        "svelte",
+        "sveltekit"
+      ],
+      [
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "redux",
+      [
+        "redux",
+        "redux toolkit"
+      ],
+      [
+        "react",
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "tailwind",
+      [
+        "tailwind",
+        "tailwind css",
+        "tailwindcss"
+      ],
+      [
+        "css",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "bootstrap",
+      [
+        "bootstrap"
+      ],
+      [
+        "css",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "jquery",
+      [
+        "jquery"
+      ],
+      [
+        "javascript",
+        "frontend"
+      ],
+      "frontend"
+    ],
+    [
+      "node.js",
+      [
+        "node.js",
+        "node",
+        "nodejs"
+      ],
+      [
+        "javascript",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "express",
+      [
+        "express",
+        "express.js",
+        "expressjs"
+      ],
+      [
+        "node.js",
+        "javascript",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "nestjs",
+      [
+        "nestjs",
+        "nest.js"
+      ],
+      [
+        "node.js",
+        "typescript",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "spring",
+      [
+        "spring",
+        "spring framework"
+      ],
+      [
+        "java",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "spring boot",
+      [
+        "spring boot",
+        "springboot"
+      ],
+      [
+        "spring",
+        "java",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "hibernate",
+      [
+        "hibernate"
+      ],
+      [
+        "orm",
+        "java",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "jpa",
+      [
+        "jpa"
+      ],
+      [
+        "orm",
+        "java"
+      ],
+      "backend"
+    ],
+    [
+      "django",
+      [
+        "django"
+      ],
+      [
+        "python",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "flask",
+      [
+        "flask"
+      ],
+      [
+        "python",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "fastapi",
+      [
+        "fastapi",
+        "fast api"
+      ],
+      [
+        "python",
+        "backend",
+        "api"
+      ],
+      "backend"
+    ],
+    [
+      "rails",
+      [
+        "rails",
+        "ruby on rails"
+      ],
+      [
+        "ruby",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "laravel",
+      [
+        "laravel"
+      ],
+      [
+        "php",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      ".net",
+      [
+        ".net",
+        "dotnet"
+      ],
+      [
+        "c#",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "asp.net",
+      [
+        "asp.net",
+        "asp net"
+      ],
+      [
+        ".net",
+        "c#",
+        "backend"
+      ],
+      "backend"
+    ],
+    [
+      "postgresql",
+      [
+        "postgresql",
+        "postgres",
+        "psql"
+      ],
+      [
+        "sql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "mysql",
+      [
+        "mysql",
+        "my sql"
+      ],
+      [
+        "sql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "mssql",
+      [
+        "mssql",
+        "ms sql",
+        "sql server",
+        "microsoft sql server"
+      ],
+      [
+        "sql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "oracle",
+      [
+        "oracle",
+        "oracle db",
+        "oracle database"
+      ],
+      [
+        "sql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "sqlite",
+      [
+        "sqlite",
+        "sql lite"
+      ],
+      [
+        "sql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "mongodb",
+      [
+        "mongodb",
+        "mongo"
+      ],
+      [
+        "nosql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "dynamodb",
+      [
+        "dynamodb",
+        "dynamo db"
+      ],
+      [
+        "nosql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "cassandra",
+      [
+        "cassandra"
+      ],
+      [
+        "nosql",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "redis",
+      [
+        "redis"
+      ],
+      [
+        "nosql",
+        "caching",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "elasticsearch",
+      [
+        "elasticsearch",
+        "elastic search"
+      ],
+      [
+        "search",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "neo4j",
+      [
+        "neo4j"
+      ],
+      [
+        "graph database",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "snowflake",
+      [
+        "snowflake"
+      ],
+      [
+        "data warehouse",
+        "database"
+      ],
+      "data"
+    ],
+    [
+      "aws",
+      [
+        "aws",
+        "amazon web services"
+      ],
+      [
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "gcp",
+      [
+        "gcp",
+        "google cloud",
+        "google cloud platform"
+      ],
+      [
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "azure",
+      [
+        "azure",
+        "microsoft azure"
+      ],
+      [
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "ec2",
+      [
+        "ec2"
+      ],
+      [
+        "aws",
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "s3",
+      [
+        "s3"
+      ],
+      [
+        "aws",
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "lambda",
+      [
+        "lambda",
+        "aws lambda"
+      ],
+      [
+        "aws",
+        "serverless",
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "eks",
+      [
+        "eks"
+      ],
+      [
+        "aws",
+        "kubernetes",
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "ecs",
+      [
+        "ecs"
+      ],
+      [
+        "aws",
+        "containers",
+        "cloud"
+      ],
+      "cloud"
+    ],
+    [
+      "docker",
+      [
+        "docker"
+      ],
+      [
+        "containers",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "kubernetes",
+      [
+        "kubernetes",
+        "k8s"
+      ],
+      [
+        "container orchestration",
+        "containers",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "helm",
+      [
+        "helm"
+      ],
+      [
+        "kubernetes",
+        "container orchestration",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "terraform",
+      [
+        "terraform"
+      ],
+      [
+        "infrastructure as code",
+        "devops",
+        "cloud"
+      ],
+      "devops"
+    ],
+    [
+      "ansible",
+      [
+        "ansible"
+      ],
+      [
+        "configuration management",
+        "infrastructure as code",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "jenkins",
+      [
+        "jenkins"
+      ],
+      [
+        "ci/cd",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "github actions",
+      [
+        "github actions",
+        "gh actions"
+      ],
+      [
+        "ci/cd",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "gitlab ci",
+      [
+        "gitlab ci",
+        "gitlab-ci"
+      ],
+      [
+        "ci/cd",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "circleci",
+      [
+        "circleci",
+        "circle ci"
+      ],
+      [
+        "ci/cd",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "argo cd",
+      [
+        "argo cd",
+        "argocd"
+      ],
+      [
+        "ci/cd",
+        "kubernetes",
+        "devops"
+      ],
+      "devops"
+    ],
+    [
+      "kafka",
+      [
+        "kafka",
+        "apache kafka"
+      ],
+      [
+        "event streaming",
+        "messaging"
+      ],
+      "messaging"
+    ],
+    [
+      "rabbitmq",
+      [
+        "rabbitmq",
+        "rabbit mq"
+      ],
+      [
+        "messaging"
+      ],
+      "messaging"
+    ],
+    [
+      "sqs",
+      [
+        "sqs",
+        "amazon sqs"
+      ],
+      [
+        "messaging",
+        "aws"
+      ],
+      "messaging"
+    ],
+    [
+      "pulsar",
+      [
+        "pulsar",
+        "apache pulsar"
+      ],
+      [
+        "event streaming",
+        "messaging"
+      ],
+      "messaging"
+    ],
+    [
+      "spark",
+      [
+        "spark",
+        "apache spark"
+      ],
+      [
+        "big data",
+        "data engineering"
+      ],
+      "data"
+    ],
+    [
+      "hadoop",
+      [
+        "hadoop",
+        "apache hadoop"
+      ],
+      [
+        "big data",
+        "data engineering"
+      ],
+      "data"
+    ],
+    [
+      "airflow",
+      [
+        "airflow",
+        "apache airflow"
+      ],
+      [
+        "data engineering"
+      ],
+      "data"
+    ],
+    [
+      "databricks",
+      [
+        "databricks"
+      ],
+      [
+        "big data",
+        "data engineering",
+        "spark"
+      ],
+      "data"
+    ],
+    [
+      "pandas",
+      [
+        "pandas"
+      ],
+      [
+        "python",
+        "data analysis"
+      ],
+      "data"
+    ],
+    [
+      "numpy",
+      [
+        "numpy",
+        "num py"
+      ],
+      [
+        "python",
+        "data analysis"
+      ],
+      "data"
+    ],
+    [
+      "pytorch",
+      [
+        "pytorch",
+        "torch"
+      ],
+      [
+        "deep learning",
+        "machine learning",
+        "python"
+      ],
+      "ml"
+    ],
+    [
+      "tensorflow",
+      [
+        "tensorflow",
+        "tensor flow"
+      ],
+      [
+        "deep learning",
+        "machine learning",
+        "python"
+      ],
+      "ml"
+    ],
+    [
+      "scikit-learn",
+      [
+        "scikit-learn",
+        "sklearn",
+        "scikit learn"
+      ],
+      [
+        "machine learning",
+        "python"
+      ],
+      "ml"
+    ],
+    [
+      "langchain",
+      [
+        "langchain"
+      ],
+      [
+        "llm",
+        "ai",
+        "python"
+      ],
+      "ml"
+    ],
+    [
+      "graphql",
+      [
+        "graphql",
+        "graph ql"
+      ],
+      [
+        "api"
+      ],
+      "api"
+    ],
+    [
+      "grpc",
+      [
+        "grpc",
+        "g rpc"
+      ],
+      [
+        "api"
+      ],
+      "api"
+    ],
+    [
+      "rest",
+      [
+        "rest",
+        "restful",
+        "rest api",
+        "restful api",
+        "rest apis"
+      ],
+      [
+        "api"
+      ],
+      "api"
+    ],
+    [
+      "websocket",
+      [
+        "websocket",
+        "web socket",
+        "ws"
+      ],
+      [
+        "api"
+      ],
+      "api"
+    ],
+    [
+      "oauth2",
+      [
+        "oauth2",
+        "oauth",
+        "oauth 2.0"
+      ],
+      [
+        "authentication",
+        "security"
+      ],
+      "security"
+    ],
+    [
+      "jwt",
+      [
+        "jwt",
+        "json web token"
+      ],
+      [
+        "authentication",
+        "security"
+      ],
+      "security"
+    ],
+    [
+      "react native",
+      [
+        "react native",
+        "reactnative",
+        "react-native"
+      ],
+      [
+        "react",
+        "javascript",
+        "mobile"
+      ],
+      "mobile"
+    ],
+    [
+      "flutter",
+      [
+        "flutter"
+      ],
+      [
+        "dart",
+        "mobile"
+      ],
+      "mobile"
+    ],
+    [
+      "android",
+      [
+        "android"
+      ],
+      [
+        "mobile"
+      ],
+      "mobile"
+    ],
+    [
+      "ios",
+      [
+        "ios"
+      ],
+      [
+        "swift",
+        "mobile"
+      ],
+      "mobile"
+    ],
+    [
+      "jest",
+      [
+        "jest"
+      ],
+      [
+        "testing",
+        "javascript"
+      ],
+      "testing"
+    ],
+    [
+      "mocha",
+      [
+        "mocha"
+      ],
+      [
+        "testing",
+        "javascript"
+      ],
+      "testing"
+    ],
+    [
+      "cypress",
+      [
+        "cypress"
+      ],
+      [
+        "e2e testing",
+        "testing",
+        "javascript"
+      ],
+      "testing"
+    ],
+    [
+      "playwright",
+      [
+        "playwright"
+      ],
+      [
+        "e2e testing",
+        "testing"
+      ],
+      "testing"
+    ],
+    [
+      "selenium",
+      [
+        "selenium"
+      ],
+      [
+        "e2e testing",
+        "testing"
+      ],
+      "testing"
+    ],
+    [
+      "junit",
+      [
+        "junit",
+        "j unit"
+      ],
+      [
+        "testing",
+        "java"
+      ],
+      "testing"
+    ],
+    [
+      "pytest",
+      [
+        "pytest",
+        "py test"
+      ],
+      [
+        "testing",
+        "python"
+      ],
+      "testing"
+    ],
+    [
+      "mockito",
+      [
+        "mockito"
+      ],
+      [
+        "testing",
+        "java"
+      ],
+      "testing"
+    ],
+    [
+      "scrum",
+      [
+        "scrum",
+        "sprint"
+      ],
+      [
+        "agile",
+        "methodology"
+      ],
+      "methodology"
+    ],
+    [
+      "kanban",
+      [
+        "kanban"
+      ],
+      [
+        "agile",
+        "methodology"
+      ],
+      "methodology"
+    ],
+    [
+      "tdd",
+      [
+        "tdd",
+        "test driven development",
+        "test-driven development"
+      ],
+      [
+        "testing",
+        "methodology"
+      ],
+      "methodology"
+    ],
+    [
+      "bdd",
+      [
+        "bdd",
+        "behavior driven development"
+      ],
+      [
+        "testing",
+        "methodology"
+      ],
+      "methodology"
+    ],
+    [
+      "prometheus",
+      [
+        "prometheus"
+      ],
+      [
+        "monitoring",
+        "observability",
+        "devops"
+      ],
+      "observability"
+    ],
+    [
+      "grafana",
+      [
+        "grafana"
+      ],
+      [
+        "monitoring",
+        "observability"
+      ],
+      "observability"
+    ],
+    [
+      "datadog",
+      [
+        "datadog",
+        "data dog"
+      ],
+      [
+        "monitoring",
+        "observability"
+      ],
+      "observability"
+    ],
+    [
+      "splunk",
+      [
+        "splunk"
+      ],
+      [
+        "monitoring",
+        "logging",
+        "observability"
+      ],
+      "observability"
+    ]
+  ],
+  "variants": {
+    "typescript": [
+      "typescript",
+      "ts"
+    ],
+    "javascript": [
+      "javascript",
+      "js",
+      "ecmascript"
+    ],
+    "java": [
+      "java",
+      "jvm"
+    ],
+    "python": [
+      "python",
+      "py"
+    ],
+    "c++": [
+      "c++",
+      "cpp"
+    ],
+    "c#": [
+      "c#",
+      "csharp",
+      "c sharp"
+    ],
+    ".net": [
+      ".net",
+      "dotnet",
+      "asp.net"
+    ],
+    "rust": [
+      "rust",
+      "rust lang"
+    ],
+    "go": [
+      "go",
+      "golang"
+    ],
+    "scala": [
+      "scala",
+      "scala lang"
+    ],
+    "kotlin": [
+      "kotlin",
+      "kotlin lang"
+    ],
+    "swift": [
+      "swift",
+      "swift lang"
+    ],
+    "ruby": [
+      "ruby",
+      "ruby lang"
+    ],
+    "php": [
+      "php",
+      "php lang"
+    ],
+    "dart": [
+      "dart",
+      "dart lang"
+    ],
+    "react": [
+      "react",
+      "react.js",
+      "reactjs"
+    ],
+    "vue": [
+      "vue",
+      "vue.js",
+      "vuejs"
+    ],
+    "angular": [
+      "angular",
+      "angularjs",
+      "angular.js"
+    ],
+    "next.js": [
+      "next.js",
+      "nextjs",
+      "next"
+    ],
+    "svelte": [
+      "svelte",
+      "sveltekit"
+    ],
+    "tailwind": [
+      "tailwind",
+      "tailwind css",
+      "tailwindcss"
+    ],
+    "bootstrap": [
+      "bootstrap",
+      "bootstrap css"
+    ],
+    "redux": [
+      "redux",
+      "redux toolkit"
+    ],
+    "jquery": [
+      "jquery",
+      "jquery js"
+    ],
+    "node": [
+      "node",
+      "node.js",
+      "nodejs"
+    ],
+    "node.js": [
+      "node",
+      "node.js",
+      "nodejs"
+    ],
+    "express": [
+      "express",
+      "express.js",
+      "expressjs"
+    ],
+    "django": [
+      "django",
+      "django framework"
+    ],
+    "flask": [
+      "flask",
+      "flask framework"
+    ],
+    "fastapi": [
+      "fastapi",
+      "fast api"
+    ],
+    "spring boot": [
+      "spring boot",
+      "springboot",
+      "spring"
+    ],
+    "spring": [
+      "spring",
+      "spring boot",
+      "springboot"
+    ],
+    "laravel": [
+      "laravel",
+      "laravel framework"
+    ],
+    "rails": [
+      "rails",
+      "ruby on rails"
+    ],
+    "ruby on rails": [
+      "ruby on rails",
+      "rails"
+    ],
+    "sql": [
+      "sql",
+      "structured query language"
+    ],
+    "postgresql": [
+      "postgresql",
+      "postgres",
+      "psql"
+    ],
+    "mysql": [
+      "mysql",
+      "my sql"
+    ],
+    "mongodb": [
+      "mongodb",
+      "mongo"
+    ],
+    "redis": [
+      "redis",
+      "caching"
+    ],
+    "elasticsearch": [
+      "elasticsearch",
+      "elastic search"
+    ],
+    "dynamodb": [
+      "dynamodb",
+      "dynamo db"
+    ],
+    "cassandra": [
+      "cassandra",
+      "cassandra db"
+    ],
+    "neo4j": [
+      "neo4j",
+      "neo 4j"
+    ],
+    "sqlite": [
+      "sqlite",
+      "sql lite"
+    ],
+    "oracle": [
+      "oracle",
+      "oracle db",
+      "oracle database"
+    ],
+    "mssql": [
+      "mssql",
+      "ms sql",
+      "sql server",
+      "microsoft sql server"
+    ],
+    "aws": [
+      "aws",
+      "amazon web services"
+    ],
+    "gcp": [
+      "gcp",
+      "google cloud",
+      "google cloud platform"
+    ],
+    "azure": [
+      "azure",
+      "microsoft azure"
+    ],
+    "docker": [
+      "docker",
+      "containerize",
+      "containerization"
+    ],
+    "kubernetes": [
+      "kubernetes",
+      "k8s"
+    ],
+    "terraform": [
+      "terraform",
+      "iac",
+      "infrastructure as code"
+    ],
+    "jenkins": [
+      "jenkins",
+      "ci/cd"
+    ],
+    "github actions": [
+      "github actions",
+      "gh actions",
+      "ci/cd"
+    ],
+    "gitlab": [
+      "gitlab",
+      "gitlab ci",
+      "ci/cd"
+    ],
+    "ci/cd": [
+      "ci/cd",
+      "ci cd",
+      "cicd",
+      "continuous integration",
+      "continuous deployment",
+      "ci",
+      "cd"
+    ],
+    "ansible": [
+      "ansible",
+      "automation"
+    ],
+    "prometheus": [
+      "prometheus",
+      "monitoring"
+    ],
+    "grafana": [
+      "grafana",
+      "monitoring",
+      "dashboards"
+    ],
+    "datadog": [
+      "datadog",
+      "monitoring",
+      "apm"
+    ],
+    "kafka": [
+      "kafka",
+      "event streaming"
+    ],
+    "rabbitmq": [
+      "rabbitmq",
+      "rabbit mq"
+    ],
+    "graphql": [
+      "graphql",
+      "graph ql"
+    ],
+    "rest": [
+      "rest",
+      "restful",
+      "rest api",
+      "restful api"
+    ],
+    "restful": [
+      "rest",
+      "restful",
+      "rest api",
+      "restful api"
+    ],
+    "grpc": [
+      "grpc",
+      "g rpc"
+    ],
+    "websocket": [
+      "websocket",
+      "web socket",
+      "ws"
+    ],
+    "spark": [
+      "spark",
+      "apache spark"
+    ],
+    "hadoop": [
+      "hadoop",
+      "apache hadoop"
+    ],
+    "airflow": [
+      "airflow",
+      "apache airflow"
+    ],
+    "snowflake": [
+      "snowflake",
+      "snowflake db"
+    ],
+    "databricks": [
+      "databricks",
+      "databricks platform"
+    ],
+    "machine learning": [
+      "machine learning",
+      "ml",
+      "ai/ml"
+    ],
+    "ai": [
+      "ai",
+      "artificial intelligence",
+      "ai/ml"
+    ],
+    "tensorflow": [
+      "tensorflow",
+      "tensor flow",
+      "tf"
+    ],
+    "pytorch": [
+      "pytorch",
+      "torch"
+    ],
+    "sklearn": [
+      "sklearn",
+      "scikit-learn",
+      "scikit learn"
+    ],
+    "pandas": [
+      "pandas",
+      "python pandas"
+    ],
+    "numpy": [
+      "numpy",
+      "num py"
+    ],
+    "llm": [
+      "llm",
+      "large language model",
+      "large language models"
+    ],
+    "nlp": [
+      "nlp",
+      "natural language processing"
+    ],
+    "android": [
+      "android",
+      "android dev"
+    ],
+    "ios": [
+      "ios",
+      "ios dev"
+    ],
+    "reactnative": [
+      "react native",
+      "reactnative",
+      "react-native"
+    ],
+    "flutter": [
+      "flutter",
+      "flutter dev"
+    ],
+    "react native": [
+      "react native",
+      "reactnative",
+      "react-native"
+    ],
+    "agile": [
+      "agile",
+      "scrum",
+      "sprint"
+    ],
+    "scrum": [
+      "scrum",
+      "agile",
+      "sprint"
+    ],
+    "kanban": [
+      "kanban",
+      "kanban board"
+    ],
+    "microservices": [
+      "microservices",
+      "micro-services",
+      "microservice"
+    ],
+    "tdd": [
+      "tdd",
+      "test driven development"
+    ],
+    "bdd": [
+      "bdd",
+      "behavior driven development"
+    ],
+    "devops": [
+      "devops",
+      "dev ops"
+    ],
+    "cicd": [
+      "cicd",
+      "ci/cd",
+      "ci cd"
+    ],
+    "jest": [
+      "jest",
+      "jest test"
+    ],
+    "mocha": [
+      "mocha",
+      "mocha test"
+    ],
+    "cypress": [
+      "cypress",
+      "cypress test"
+    ],
+    "selenium": [
+      "selenium",
+      "selenium test"
+    ],
+    "playwright": [
+      "playwright",
+      "playwright test"
+    ],
+    "junit": [
+      "junit",
+      "j unit"
+    ],
+    "pytest": [
+      "pytest",
+      "py test"
+    ]
+  }
+}

@@ -1,26 +1,9 @@
-FROM node:22-slim AS builder
+FROM python:3.12-slim
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY tsconfig.json ./
-COPY src/ ./src/
-RUN npm run build && npm prune --omit=dev
-# Copy static JSON assets that tsc doesn't include in dist/
-RUN mkdir -p /app/dist/validation/taxonomy && cp /app/src/validation/taxonomy/skills-taxonomy.json /app/dist/validation/taxonomy/
-
-FROM node:22-slim
-WORKDIR /app
-
-RUN groupadd -r nodeapp && useradd -r -g nodeapp nodeapp
-
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
-ENV NODE_ENV=production
-RUN mkdir -p /app/.cache/huggingface && chown nodeapp:nodeapp /app/.cache/huggingface
-RUN mkdir -p /app/data && chown nodeapp:nodeapp /app/data
-USER nodeapp
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=3001
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY pipeline/ pipeline/
+COPY src/validation/taxonomy/skills-taxonomy.json src/validation/taxonomy/
 EXPOSE 3001
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD node -e "fetch('http://localhost:3001/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"
-CMD ["node", "--max-old-space-size=768", "dist/index.js"]
+CMD ["python", "-m", "pipeline"]

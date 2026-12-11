@@ -27,3 +27,8 @@ Thumbs.db
 # Docker
 Dockerfile
 docker-compose*.yml
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
