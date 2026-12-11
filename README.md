@@ -19,12 +19,13 @@ A full-stack application to track job applications and generate AI-tailored resu
 |---------|-------|
 | **Frontend** | Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, SWR |
 | **Backend** | Spring Boot 4.0.2, Java 21, PostgreSQL, Flyway, Maven |
-| **Resume Pipeline** | Node.js/Express, TypeScript, Vercel AI SDK (Google Gemini / OpenAI / Anthropic) |
+| **Resume Pipeline** | Python 3.12, FastAPI, HTTPX (Google Gemini / OpenAI / Anthropic) |
 
 ## Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
-- [Node.js 18+](https://nodejs.org/) (for local frontend/pipeline development)
+- [Node.js 18+](https://nodejs.org/) (for local frontend development)
+- Python 3.12 for local pipeline development
 - [Java 21](https://adoptium.net/) (for local backend development)
 - LLM API key (optional — users can supply their own keys in-app via the Settings page):
   - [Google Gemini](https://aistudio.google.com/) (free tier available)
@@ -150,11 +151,17 @@ docker-compose up postgres -d
 
 ```bash
 cd resume-pipeline
-npm install
-npm run dev
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pipeline
 ```
 
-Pipeline runs on http://localhost:3001
+The Python service listens on http://localhost:3001. Verify it with `curl -f http://localhost:3001/health`. Spring Boot continues to use `RESUME_PIPELINE_URL`.
+
+Set a provider key in `resume-pipeline/.env` or use a key supplied through Settings. The local Google variable is `GOOGLE_GENERATIVE_AI_API_KEY`. Docker Compose maps `GEMINI_API_KEY` to that variable. The first semantic score downloads MiniLM. Set `ENABLE_SEMANTIC_SCORING=false` for offline lexical scoring. The ESCO taxonomy ships with the repository.
+
+To run the offline tests from the activated environment, install `python -m pip install -r requirements-dev.txt`, then run `python -m pytest -q`. Tests simulate provider responses. The previous TypeScript implementation remains available for comparison through `npm ci && npm run dev` with the Python service stopped. Docker runs only Python.
 
 ### 4. Start Backend
 
@@ -252,17 +259,12 @@ Job-Resume-Tracker/
 │   ├── pom.xml
 │   ├── Compose.yaml           # Spring Boot's own compose (postgres + backend)
 │   └── Dockerfile
-├── resume-pipeline/          # LLM sidecar (Express + Vercel AI SDK)
-│   ├── src/
-│   │   ├── pipeline/         # Pipeline orchestrator (runner.ts)
-│   │   ├── stages/           # LLM generation stages (jd-parser, section-generators, gap-repair)
-│   │   ├── validation/       # 13-dimension ATS scorer + dimensions/ + taxonomy/ + format validation
-│   │   ├── impact/           # Impact detection system (bullet-level scoring)
-│   │   ├── security/         # Key providers (BYOK: CompositeKeyProvider)
-│   │   ├── observability/    # Telemetry, trace store, analytics (Phase 5), LLM call wrapper
-│   │   └── config/           # Model registry (Google, OpenAI, Anthropic)
-│   ├── scripts/              # build-taxonomy.ts (ESCO CSV → JSON)
-│   └── package.json
+├── resume-pipeline/          # FastAPI service
+│   ├── pipeline/             # HTTP routes, model clients, generation, scoring and traces
+│   ├── tests/                # Offline API and scoring tests
+│   ├── requirements.txt
+│   ├── src/                  # Shared ESCO taxonomy and previous TypeScript implementation
+│   └── scripts/              # Legacy taxonomy and evaluation utilities
 ├── docker-compose.yml        # Local full-stack compose (postgres + pipeline + backend)
 ├── deploy-oracle.yml         # Production compose for Oracle Cloud ARM
 ├── Caddyfile                 # Caddy reverse proxy config (production)

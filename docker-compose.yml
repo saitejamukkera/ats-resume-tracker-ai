@@ -34,7 +34,6 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       LLM_PROVIDER: ${LLM_PROVIDER}
       PORT: "3001"
-      NODE_ENV: production
       ENABLE_SEMANTIC_SCORING: ${ENABLE_SEMANTIC_SCORING:-true}
       ADMIN_API_KEY: ${ADMIN_API_KEY}
       TRACE_STORE_FILE: /app/data/traces.jsonl
@@ -45,7 +44,7 @@ services:
       - hf_cache:/app/.cache/huggingface
       - trace_data:/app/data
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3001/health')"]
       interval: 30s
       timeout: 5s
       start_period: 45s
