@@ -18,6 +18,34 @@ services:
       timeout: 5s
       retries: 5
 
+  resume-pipeline:
+    build:
+      context: ./resume-pipeline
+      dockerfile: Dockerfile
+    container_name: ats-resume-pipeline-prod
+    restart: always
+    environment:
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GEMINI_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-google}
+      PORT: "3001"
+      ENABLE_SEMANTIC_SCORING: ${ENABLE_SEMANTIC_SCORING:-true}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      TRACE_STORE_FILE: /app/data/traces.jsonl
+      HF_HOME: /app/.cache/huggingface
+    networks:
+      - ats-network
+    volumes:
+      - hf_cache:/app/.cache/huggingface
+      - trace_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3001/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 3
+
   # ── Spring Boot Backend ─────────────────────────────────────
   backend:
     image: ${BACKEND_IMAGE:-ats-backend:latest}
@@ -26,7 +54,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      resume-pipeline:
+        condition: service_healthy
     environment:
+      RESUME_PIPELINE_URL: http://resume-pipeline:3001
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
@@ -66,5 +97,7 @@ networks:
     driver: bridge
 
 volumes:
+  hf_cache:
+  trace_data:
   caddy_data:
   caddy_config:
